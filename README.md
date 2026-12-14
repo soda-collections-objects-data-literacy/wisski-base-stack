@@ -36,3 +36,33 @@ If the container reports `Transport endpoint is not connected` under
 `/opt/drupal/private-files/project_files`, the sidecar FUSE mount is broken.
 Recovery is handled centrally by the Nextcloud mount reconciler; the WissKI
 instance itself must not remount or repair it.
+
+## Without Nextcloud
+
+For an SCS without Nextcloud, load `docker-compose.no-nextcloud.yml` after
+`docker-compose.yml`. Outside Portainer, set both in `.env`, so every
+`docker compose` command loads them:
+
+```bash
+COMPOSE_FILE=docker-compose.yml:docker-compose.no-nextcloud.yml
+```
+
+A command without the second file brings the bind back.
+
+In Portainer, add it to the git stack as an additional file
+(`"additionalFiles": ["docker-compose.no-nextcloud.yml"]` in the API).
+
+The file uses `!override`, which needs Docker Compose 2.24.4 or later.
+Portainer uses the Compose it bundles.
+
+The file:
+
+- drops the bind on `private://project_files`, so the host needs no directory
+  under `/var/lib/scs/nextcloud-mounts`. WissKI keeps its private files in the
+  volume `<SERVICE_NAME>--drupal-private-files`.
+- sets `NEXTCLOUD_MOUNT_MODE=none`. `NEXTCLOUD_USER_MOUNT_SOURCE`,
+  `NEXTCLOUD_BASE_URL`, `NEXTCLOUD_LOGIN_NAME` and `NEXTCLOUD_APP_PASSWORD` are
+  not needed.
+
+Use wisski-base-image 5.11.1 or later: older images still create an empty
+`project_files` folder in `none` mode.

@@ -4,6 +4,8 @@ MODE=production
 SERVICE_NAME=wisski-base-stack
 WISSKI_BASE_IMAGE_VERSION=latest
 SHARED_DATA_VOLUME=scs--shared-data
+# Without Nextcloud, every docker compose command loads the second file:
+# COMPOSE_FILE=docker-compose.yml:docker-compose.no-nextcloud.yml
 
 # Adminer settings
 ADMINER_PORT=8081
@@ -56,7 +58,7 @@ NEXTCLOUD_USER_MOUNT_SOURCE=/var/lib/scs/nextcloud-mounts/_disabled
 # Operating mode of nextcloud_webdav_mount in the container:
 #   external = consume sidecar mount (recommended for SCS)
 #   sync     = legacy in-container WebDAV sync via credentials below
-#   none     = disabled
+#   none     = disabled (docker-compose.no-nextcloud.yml sets it and drops the bind)
 NEXTCLOUD_MOUNT_MODE=external
 # Legacy sync-mode credentials (not needed when NEXTCLOUD_MOUNT_MODE=external).
 # Kept for backward compatibility with NEXTCLOUD_MOUNT_MODE=sync.

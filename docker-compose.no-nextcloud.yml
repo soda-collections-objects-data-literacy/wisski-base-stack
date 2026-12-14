@@ -1,0 +1,15 @@
+# WissKI without Nextcloud. Load this file after docker-compose.yml; in
+# Portainer it is an additional file of the git stack.
+#
+# - Drops the bind of the project Team Folder, so the host needs no directory
+#   under /var/lib/scs/nextcloud-mounts. The list below replaces all volumes
+#   of drupal: keep it in step with docker-compose.yml, minus that bind.
+# - Sets NEXTCLOUD_MOUNT_MODE=none, so the image neither mounts nor syncs
+#   Nextcloud, whatever the stack environment says.
+services:
+  drupal:
+    volumes: !override
+      - drupal-sites:/opt/drupal/web/sites
+      - drupal-private-files:/opt/drupal/private-files
+    environment:
+      NEXTCLOUD_MOUNT_MODE: none

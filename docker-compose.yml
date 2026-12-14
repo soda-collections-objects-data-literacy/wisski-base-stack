@@ -8,6 +8,8 @@ services:
     volumes:
       # The codebase is immutable in the image; only site state and private
       # files persist across container recreations.
+      # docker-compose.no-nextcloud.yml repeats this list without the bind
+      # below: change both.
       - drupal-sites:/opt/drupal/web/sites
       - drupal-private-files:/opt/drupal/private-files
       # Project Team Folder only (not the owner's whole Drive). SCS Manager sets
@@ -39,11 +41,12 @@ services:
       KEYCLOAK_USER_GROUP: ${KEYCLOAK_USER_GROUP}
       MODE: ${MODE:-production}
       # external = consume sidecar FUSE mount (SCS default); sync = legacy credentials;
+      # none = no Nextcloud (docker-compose.no-nextcloud.yml sets it);
       # unset/empty lets the image decide (backward compatible with sync stacks).
       NEXTCLOUD_MOUNT_MODE: ${NEXTCLOUD_MOUNT_MODE:-}
-      NEXTCLOUD_BASE_URL: ${NEXTCLOUD_BASE_URL}
-      NEXTCLOUD_LOGIN_NAME: ${NEXTCLOUD_LOGIN_NAME}
-      NEXTCLOUD_APP_PASSWORD: ${NEXTCLOUD_APP_PASSWORD}
+      NEXTCLOUD_BASE_URL: ${NEXTCLOUD_BASE_URL:-}
+      NEXTCLOUD_LOGIN_NAME: ${NEXTCLOUD_LOGIN_NAME:-}
+      NEXTCLOUD_APP_PASSWORD: ${NEXTCLOUD_APP_PASSWORD:-}
       OPENID_CONNECT_CLIENT_SECRET: ${OPENID_CONNECT_CLIENT_SECRET}
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}

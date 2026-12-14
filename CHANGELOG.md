@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docker-compose.no-nextcloud.yml` for a WissKI without Nextcloud. Loaded
+  after `docker-compose.yml` (in Portainer as an additional file of the git
+  stack), it drops the Team Folder bind on `private://project_files` and sets
+  `NEXTCLOUD_MOUNT_MODE=none`, so the host needs no Nextcloud mount directory.
+  Stacks without the file are unchanged. It needs Docker Compose 2.24.4 or
+  later; use wisski-base-image 5.11.1 or later with it.
+  Related: soda-collections-objects-data-literacy/wisski-base-stack#2
+
+### Changed
+
+- `NEXTCLOUD_BASE_URL`, `NEXTCLOUD_LOGIN_NAME` and `NEXTCLOUD_APP_PASSWORD`
+  default to empty, so Compose no longer warns when they are unset.
+  Related: soda-collections-objects-data-literacy/wisski-base-stack#2
+
 ## [3.8.0] - 2026-11-12
 
 ### Changed
