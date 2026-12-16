@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docker-compose.dev.yml` for a WissKI instance whose code is worked on in
+  place. Loaded after `docker-compose.yml` (in Portainer as an additional file
+  of the git stack), it bind-mounts `${DEV_CODE_DIR}/wisski` over
+  `modules/contrib/wisski` and `${DEV_CODE_DIR}/custom` over `modules/custom`,
+  so both survive a rebuild and can be committed and pushed from the host.
+  `DEV_CODE_DIR` is required. Stacks without the file are unchanged.
+
 ## [3.9.0] - 2026-12-15
 
 ### Added

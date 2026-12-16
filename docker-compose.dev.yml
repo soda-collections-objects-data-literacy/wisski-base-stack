@@ -1,0 +1,11 @@
+# Dev override for wisski-base-stack: keeps the WissKI module and custom modules
+# of ONE instance on the host (survives a rebuild; push to Drupal.org from the host).
+# Use it as "Additional path" of a git stack; stacks without it are unaffected.
+# Needs DEV_CODE_DIR in the stack's environment variables, e.g.
+#   DEV_CODE_DIR=/var/lib/scs/dev/backend-theming
+# with the subdirectories wisski/ and custom/ (see seed.bash).
+services:
+  drupal:
+    volumes:
+      - ${DEV_CODE_DIR:?set DEV_CODE_DIR}/wisski:/opt/drupal/web/modules/contrib/wisski
+      - ${DEV_CODE_DIR:?set DEV_CODE_DIR}/custom:/opt/drupal/web/modules/custom

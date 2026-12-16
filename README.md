@@ -37,6 +37,30 @@ If the container reports `Transport endpoint is not connected` under
 Recovery is handled centrally by the Nextcloud mount reconciler; the WissKI
 instance itself must not remount or repair it.
 
+## Code of one instance on the host (dev)
+
+The image holds the codebase, so changes to it are lost when the container is
+rebuilt. For one instance that is developed in place (for example a WissKI
+module worked on with git), load `docker-compose.dev.yml` after
+`docker-compose.yml`. In Portainer, add it to the git stack as an additional
+file and set `DEV_CODE_DIR` in the stack's environment variables:
+
+```bash
+DEV_CODE_DIR=/var/lib/scs/dev/my-instance
+```
+
+The file bind-mounts two directories of the host into the `drupal` service:
+
+- `${DEV_CODE_DIR}/wisski` over `/opt/drupal/web/modules/contrib/wisski`
+- `${DEV_CODE_DIR}/custom` over `/opt/drupal/web/modules/custom`
+
+Both must exist and hold the code before the stack starts: a bind mount hides
+what the image has there. Copy the module out of the running container first
+(`docker cp <container>:/opt/drupal/web/modules/contrib/wisski/. <dir>/wisski/`),
+and make the directories writable for `www-data` (the container) and for the
+developers' group. The mounted module no longer follows the image: update it with
+git. Stacks that do not load the file are unchanged.
+
 ## Without Nextcloud
 
 For an SCS without Nextcloud, load `docker-compose.no-nextcloud.yml` after
